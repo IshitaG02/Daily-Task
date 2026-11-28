@@ -1,0 +1,11 @@
+meta {
+  name: Admin Access Test
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:5000/gardens/admin
+  body: none
+  auth: inherit
+}
