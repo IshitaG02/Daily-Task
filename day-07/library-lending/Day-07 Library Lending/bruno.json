@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Day-07 Library Lending",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

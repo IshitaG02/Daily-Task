@@ -1,0 +1,32 @@
+
+services:
+  app:
+    build: .
+    container_name: library-api
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: ${PORT:-5000}
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017/library_lending}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: library-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - library_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  library_mongo_data:
